@@ -1,3 +1,241 @@
+## v0.8.11 — 2026-12-08 — The DISK light is back in LLE; no white lines in the Windows standalones
+
+### UI
+
+- **Improved:** The tour no longer has a card for the on-screen keyboard.
+- **Fixed:** In LLE the engine band shows the DISK light and the boot status again.
+  - **Improved:** Import .mid and Export .mid, which had pushed them out of view, are now in one SEQ drop-down.
+  - **Improved:** The FW tick is gone to make room; the status says No ROM when there is no boot ROM.
+
+### Hosts & formats
+
+- **Fixed:** The Windows standalone apps no longer show thin white lines along the window at 125 % and other display scales.
+
+## v0.8.10 — 2026-12-08 — The licence asked once; the tour shows programs, the sequencer and the tabs
+
+### UI
+
+- **New:** The first-run tour shows how to choose a Program, what the SEQ keys do, and the four tabs beside the panel. It runs once more after updating.
+- **Fixed:** The tour's disk-library card points to the disk name in the header, not the disk button that was removed.
+- **Fixed:** A tour or tutorial card shown above what it points at no longer covers it; Mample's "Play it" card covered the top of the keyboard.
+
+### Hosts & formats
+
+- **Fixed:** The Windows installers ask you to accept the licence once when installing for all users, not again after the administrator prompt.
+
+## v0.8.9 — 2026-12-02 — Mample plays all four programs; DSKlusion's fonts built in
+
+### UI
+
+- **Improved:** DSKlusion's text is set in Inter and its logo and readouts in IBM Plex Mono, both built in, so it looks the same on every computer.
+
+## v0.8.8 — 2026-11-29 — HLEv2 Copy Program; looped samples play their whole loop
+
+### Sound engine
+
+- **Fixed:** A looped sample with a silent byte inside its loop plays its whole loop, as on the Mirage; BEATS1 sound 3 no longer buzzes on its middle keys.
+
+### LLE / HLE
+
+- **New:** In HLEv2, Copy Program (P15 / P16) copies a program into another program of either half, as on OS 3.2.
+- **Fixed:** HLEv2's LOAD prompt follows OS 3.2: a bad digit or ENTER with no digit keeps the prompt, PARAM leaves it, the sound number shows while the disk loads, and the selected wavesample stays put.
+- **Fixed:** In HLEv2, 0/PROG selects on the half the prompt shows, and a later digit at the SAVE prompt no longer changes the slot.
+- **Fixed:** The save confirmation asks before saves typed after a copy or after a LOAD with no sound number, and names the save the Mirage will actually make.
+
+## v0.8.7 — 2026-11-26 — Unconfirmed saves ask before writing; HLEv2 Program Link
+
+### LLE / HLE
+
+- **New:** If the Mirage writes a disk without a confirmed Yes, DSKlusion asks before the save reaches the disk file; Don't write leaves the file untouched.
+- **Fixed:** In HLEv2, Program Link (P25) works as on the Mirage: selecting a program on the panel moves both halves and sends one both-halves program change; a received program change stays on its half.
+- **Fixed:** In HLEv2, a saved project brings back P21 to P25 and P78 to P80 when its disk loads.
+- **Fixed:** In LLE, the save confirmation follows the Mirage: closing the editor, reloading the page or switching engines keeps it, and a reset clears it.
+- **Fixed:** In LLE, keys the Mirage presses itself (loading a disk, sampling) and keys pressed before the OS is running no longer let a save through unasked.
+
+## v0.8.6 — 2026-11-25 — HLEv2's front panel edits like OS 3.2; every save asks first
+
+### Sound engine
+
+- **Fixed:** Osc 2 Detune (P33) goes down to 0 as on the Mirage; a disk's 0 or 1 is no longer raised to 2.
+
+### LLE / HLE
+
+- **Improved:** In HLEv2, ON/UP and OFF/DOWN change the shown parameter at once, as on the real Mirage, and repeat when held; digits pick a parameter (the digit and L or U flash), and VALUE then two digits still types a value.
+- **Improved:** In HLEv2, a number that is not a parameter flashes and keeps the previous selection.
+- **Fixed:** In HLEv2, CANCEL returns to the parameter display instead of the last program shown.
+- **Fixed:** In HLEv2, P97 to P99 can no longer be changed from the panel.
+- **Fixed:** A save typed without PARAM (1, 1, slot, ENTER) now asks for confirmation before writing, in both engines; in LLE, ENTER also asks again after you answer No, eject the disk or press a SAMPLE key.
+
+## v0.8.5 — 2026-11-25 — .mid import and export, drag-to-edit parameters, held keys repeat
+
+### LLE / HLE
+
+- **New:** Import .mid… loads one track of a MIDI file into the Mirage's sequencer (short memory, or the SXQ-1's long memory), and Export .mid… saves the sequence as a MIDI file.
+- **New:** In HLEv2, holding ON/UP or OFF/DOWN repeats, at the real OS 3.2's timing.
+- **Fixed:** A program pressed on the front panel while a sample edit was being applied is no longer lost.
+
+### UI
+
+- **New:** Params tab values change by dragging up or down, or with the mouse wheel once the pointer rests on a number; a bubble shows the value as it changes.
+- **Improved:** Settings and About use the same popup look as the rest of the app: tabs in a strip under the title, pill buttons.
+- **Improved:** The Params tab only offers editing where the running OS takes the change (none under Sound Process, some under MASOS).
+- **Fixed:** Escape inside Settings or About only closes it; it no longer also presses CANCEL on the panel.
+
+### Hosts & formats
+
+- **New:** An imported sequence is saved with your project.
+
+## v0.8.4 — 2026-11-23 — Program changes in HLEv2, step-by-step tutorials, a new look for popups
+
+### Sampling
+
+- **Improved:** The sample chooser is two plain buttons, File import and Live input.
+
+### LLE / HLE
+
+- **New:** HLEv2 selects programs from the panel: press 0/PROG, then 1 to 4. As on the Mirage, the sounding voices stop.
+- **New:** HLEv2 acts on MIDI program changes as the Mirage does: 0 to 11 load a Sound and program into both halves, 16 to 27 and 32 to 43 into the Lower or Upper half, and 12 to 15, 28 to 31 and 44 to 47 select programs. A program change for the Sound a half already holds keeps your edits.
+- **Improved:** In LLE, the host's parameters follow a program you select on the panel or by MIDI.
+
+### UI
+
+- **New:** Five step-by-step tutorials in About → Tutorials: setting up, loading sounds, changing parameters, saving, and sampling. Every step can be cancelled.
+- **Improved:** Popups share one look with friendlier buttons, and Settings, About and the intro tour use one set of fonts and sizes.
+
+### Hosts & formats
+
+- **New:** The host's Program parameter selects programs in HLEv2, and a program selected on the panel is sent as a program change on MIDI out.
+- **New:** A saved project remembers each half's Sound and program in HLEv2, and restores them when the same, unchanged disk is mounted.
+
+### Maintenance
+
+- Built on JUCE 9.0.6.
+
+## v0.8.3 — 2026-11-21 — The Mirage follows your host's tempo; notes land on time
+
+### Sound engine
+
+- **Improved:** Filter resonance (P37) is scaled closer to a real Mirage's: a tester heard our 40 as a Mirage's 20 to 22. Provisional until it is measured on hardware.
+
+### LLE / HLE
+
+- **New:** HLEv2's sequencer follows the host's MIDI clock, Start, Continue and Stop when parameter 85 is On, as OS 3.2 does.
+- **Fixed:** HLEv2's panel shows the on/off parameters as **on** and **oF**, and steps them as OS 3.2 does.
+
+### UI
+
+- **New:** The manual lists the real Mirage's faults that DSKlusion keeps on purpose, so you can tell them from DSKlusion bugs.
+- **Fixed:** The WIDTH readout is no longer hidden behind the Engine band.
+
+### Hosts & formats
+
+- **New:** DSKlusion sends your host's tempo and transport to the Mirage as MIDI clock, with a "Sync the Mirage to the host" switch and an automatable "Ticks per beat" knob in Settings → MIDI / Audio; set parameter 85 (External Clock) to On to follow it.
+- **Fixed:** Notes from the host play at their own place in the buffer in both engines, not at its start, so fast parts such as 16th hi-hats stay in time.
+
+## v0.8.2 — 2026-11-20 — DSKlusion sends MIDI out
+
+### LLE / HLE
+
+- **New:** HLEv2's MIDI out matches OS 3.2's for the sequencer and MIDI Thru. HLEv2 sends no program changes, as it has no Program Select.
+
+### Hosts & formats
+
+- **New:** DSKlusion sends MIDI out in both engines: the sequencer's notes and clock, panel program changes (LLE) and, with MIDI Thru (P83) on, everything it receives, including the on-screen keys and wheels. VST3 hosts get the notes but not the clock; the CLAP build and the standalone send the clock too.
+  - **New:** Settings → MIDI / Audio → MIDI output turns it off, and the standalone's MIDI OUTPUT DEVICE picks the port.
+
+## v0.8.1 — 2026-11-18 — HLEv2 plays your disks' sequences
+
+### LLE / HLE
+
+- **New:** HLEv2 plays the sequences on your disks: LOAD SEQ and a slot 1-8, then PLAY. PLAY selects the sequencer's clock rate (P87), and ON and OFF change the tempo while it plays. REC and SAVE say recording and saving run in LLE with OS 3.2.
+  - **New:** A loaded sequence stays when you mount another disk or load a sound, as on a Mirage; opening a disk, RESET or switching engine clears it. LOAD SEQ with no disk shows nd.
+
+## v0.8.0 — 2026-11-17 — Expansion cartridges: the sequencer expander, the ISF-1 and your own ROMs
+
+### LLE / HLE
+
+- **New:** Settings → Disks → **Cartridge** fits one cartridge in the Mirage's expansion port: the Sequencer Expander (SXQ-1), the ISF-1 input filter, or a Custom ROM of your own, such as the Monitor ROM. Automatic, the default, picks by the disk's OS; LLE only.
+  - **Improved:** Long sequences need the SXQ-1, as on a Mirage: without it a disk holds short sequences only, and loading a long one shows nc.
+  - **Improved:** RESET re-reads a Custom ROM file, so a rebuilt image takes effect at the next RESET.
+- **Improved:** The ISF-1 setting moved from Settings → Sound → Sampling into Cartridge.
+- **Improved:** The Boot ROM setting recognises an expansion ROM and says to set it under Cartridge.
+- **Fixed:** Every LLE cold boot starts from the same timing, so a restarted Mirage plays exactly as it did the first time.
+
+### Hosts & formats
+
+- **Fixed:** Each plug-in names its one VST3 preset "Default", so it passes the VST3 validator in pluginval.
+
+## v0.7.14 — 2026-11-16 — The OS 3.2 sequencer, and wheels at rest
+
+### Browser
+
+- **Improved:** The disk browser's label shows how many sequences a disk holds.
+
+### LLE / HLE
+
+- **New:** The Mirage's sequencer works in LLE with OS 3.2: REC, PLAY, LOAD and SAVE SEQ are live, and a recorded sequence plays back in time, loops and stops on CANCEL. No MIDI out or host sync yet; HLEv2 has no sequencer.
+- **New:** Settings → Advanced → **Disable speed optimizations** runs the Mirage at its real speed throughout, including the boot, so diagnostic disks run as on the hardware.
+- **Fixed:** The pitch and mod wheels rest when untouched, so the OS no longer sends or records bend and mod-wheel movements you didn't make; recorded sequences play back at pitch.
+- **Fixed:** A pitch wheel at full up sends full bend, and MASOS's Add Data clips at its limits as on the hardware.
+
+## v0.7.13 — 2026-11-15 — The DSKlusion manual
+
+### Sampling
+
+- **Fixed:** During live sampling the capture panel no longer dims the Mirage's display, so the input level reads clearly.
+
+### LLE / HLE
+
+- **Fixed:** The boot ROM hint now fits the engine band as "Needs 2.1 ROM"; hover it for the full sentence.
+
+### UI
+
+- **New:** DSKlusion has a user manual: the About dialog's **Manual** button opens it, and the macOS installer includes it.
+
+## v0.7.12 — 2026-11-15 — Spare copies keep their names; the sampling level on the display
+
+### Browser
+
+- **Improved:** A spare copy saved to your User Library keeps the disk's sound names, and its disk name is marked (copy).
+
+### Sampling
+
+- **Improved:** During live sampling the input level shows on the Mirage's own display in both engines, and the capture panel's separate meter is gone.
+
+## v0.7.11 — 2026-11-14 — A refused project disk no longer leaves Booting Firmware up
+
+### LLE / HLE
+
+- **Fixed:** Reopening a project whose disk can't be loaded no longer leaves "Booting Firmware" on screen; the engine band says the load failed.
+
+## v0.7.10 — 2026-11-14 — One-shots play to their end; sections show what plays
+
+### Browser
+
+- **Fixed:** Opening or mounting a disk that is refused no longer cancels a disk change already on its way in.
+- **Fixed:** Saving a disk to a copy that replaces it in the drive keeps the disk's labels, in the User Library too.
+
+### Sound engine
+
+- **Fixed:** One-shot wavesamples (loop off) now play to their real end, as on the Mirage; they were cut short at the end page, and some lost most of their sound.
+- **Fixed:** A wavesample whose start and end page are the same now gets its keys, as on the Mirage.
+
+### LLE / HLE
+
+- **New:** Under MASOS 2.0 the waveform shows its wavesample sections.
+- **Improved:** A disk that needs the older 2.1 boot ROM now says so in the engine band instead of only showing 05.
+
+### UI
+
+- **Improved:** The waveform's sections show exactly the pages each wavesample plays, and the Upper half no longer shows sections no key reaches.
+- **Fixed:** Where sections overlap, only the one sounding lights, and only while it sounds.
+
+### Hosts & formats
+
+- **Fixed:** Selecting a wavesample now updates the host's view of its parameters, and only your own edits are recorded as automation.
+- **Fixed:** Loading a disk or sound in HLEv2, switching engines or pressing RESET now updates the host's view of the parameters; reopening an HLEv2 project keeps its macros and settings.
+- **Fixed:** Reopening a project whose disk can no longer be loaded now says why, instead of failing silently.
+
 ## v0.7.8 — 2026-11-06 — The side block, macros, sampling and the LLE audio fix
 
 ### Browser
