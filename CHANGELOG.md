@@ -1,3 +1,73 @@
+## v0.8.14 — 2026-12-19 — Projects keep your edits, .hfe disks and keyboard lines
+
+### Browser
+
+- **New:** DSKlusion saves `.hfe` disks in place, ready for a Gotek or HxC; a damaged `.hfe` still saves as a copy.
+- **New:** Settings → Disks → New disk format chooses `.img` or `.hfe` for new disks and copies.
+- **New:** A copy of a damaged disk says so: its name ends "(copy, damaged source)", and the save message gives the number of damaged sectors.
+- **Improved:** The disk browser opens at the disk in the drive, or the last disk you used, with its folder open.
+- **Improved:** Large libraries rescan faster: hundreds of copies of one disk rescan in under a second instead of over two, and each new disk is read once instead of twice.
+- **Fixed:** The disk scan's progress bar counts through the User Library instead of waiting at the start.
+- **Fixed:** The scan's progress counter counts disks it already knows, so it moves on a library you have scanned before.
+
+### Sampling
+
+- **New:** The import window has a Level (-24 to +36 dB) and a Fit button. Fit runs when you choose a file and sets the level so the loudest peak sits just under full scale.
+- **New:** The import window draws the waveform before you load, with the peak level, a Clipping warning, and a note when the end of the file won't fit.
+- **New:** Listen plays an import through the plug-in before you load it, as the Mirage would record it or as the original file.
+- **Fixed:** An edit made just after sampling ends is kept.
+
+### LLE / HLE
+
+- **Fixed:** In HLEv2, a Triton Sound Process disk loads nothing and can't be saved over; the engine band says "SP disk". Boot Sound Process in LLE to use it.
+
+### UI
+
+- **New:** The keyboard shows a red line at the split and blue lines where each wavesample's keys begin. Settings → Keyboard lines chooses None, Split, or Split + wavesample ranges.
+- **New:** The Params tab lists and edits the velocity settings, the wavesample settings (P60-P72), the sampling settings (P73-P77), P91 and P92, in HLEv2 and under OS 3.2, except the few that OS 3.2's panel rebuilds more than the number for; those are shown but cannot be edited.
+- **New:** Under MASOS 2.0 the Params tab shows both halves and edits each setting that was checked against the panel's own edit on a running MASOS; the others are shown only.
+- **New:** The Params tab shows Sound Process's key splits and wave settings.
+- **New:** Scroll or drag over the display, or over ON and OFF, to step a value in HLEv2 and under OS 3.2.
+- **Improved:** Undo in the Params tab puts back the exact stored value, and only where you changed it.
+- **Improved:** Settings, the installers and the licence describe HLEv2 as built from scratch.
+- **Fixed:** Under OS 3.2 the Params tab edits only the settings checked against the panel's own edit on a running OS 3.2. P23, P26, P27, P31, P51, P54 and P89 are now shown only.
+
+### Hosts & formats
+
+- **New:** VOLUME is a host parameter: your project saves it and your host can automate it. A project saved by an earlier version opens at 75 %.
+- **New:** A project keeps every unsaved sound edit of both engines, and opens in the engine you saved it in.
+- **New:** A project whose disk is missing opens with its edits kept; a moved disk is recognised by its contents.
+- **Improved:** When a project's disk is missing, or changes can't be saved, a notice says so and what brings the rest back.
+- **Fixed:** P82-P84 and, in LLE, P21-P25 and P78-P80 are saved in a project.
+- **Fixed:** Opening the window no longer switches the engine.
+- **Fixed:** The host is told when a recording, an import or a disk change alters the project.
+- **Fixed:** Opening a project no longer moves a macro's setting over an edit you made by hand.
+- **Fixed:** In LLE, a project opened while the machine records, or put off until a disk arrives, no longer drops its edits.
+
+### Maintenance
+
+- Neither DSKlusion nor Mample adds a fixed delay to a note, so both report no latency to the host.
+
+## v0.8.13 — 2026-12-10 — HLEv2 records and saves sequences
+
+### Sampling
+
+- **Improved:** The sampling input filter's resonance follows the curve measured on a real Mirage, as playback has since 0.8.12.
+- **Fixed:** In HLEv2, sampling from the MIC input no longer drives the input filter far too hard.
+
+### LLE / HLE
+
+- **New:** HLEv2 records sequences: REC, REC, then play; the first note starts the recording and CANCEL or PLAY ends it. Everything DSKlusion receives is recorded, on every channel.
+  - **New:** REC then PLAY records over the loaded sequence while it plays.
+  - **New:** SAVE (SEQ), a slot 1-8 and ENTER save the sequence to the disk, with the same confirmation and backup as a sound save. With nothing to save the display shows nF.
+- **Fixed:** In HLEv2, programs whose Mix Mode (P28) is on play both layers, as on a Mirage; some factory programs, such as Kboards1's Lower 2 programs 2-4, played only one.
+- **Fixed:** In HLEv2, Sequencer Loop (P88) starts on, as OS 3.2 does.
+
+### UI
+
+- **Improved:** REC and SAVE on the panel are active in HLEv2 and no longer say recording runs in LLE.
+- **Improved:** In LLE, the DISK light blinks while the drive reads or writes; it stays lit when your system asks for reduced motion.
+
 ## v0.8.12 — 2026-12-10 — Filter resonance measured on a real Mirage
 
 ### Sound engine
